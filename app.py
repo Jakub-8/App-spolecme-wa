@@ -5,6 +5,7 @@ app = Flask(__name__)
 #Registrace Blue Prints
 app.register_blueprint(auth_bp)
 
+app.secret_key = "pokemon-tajny-klic-2026"
 @app.route("/")
 def index():
     return render_template("index.html")
