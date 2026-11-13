@@ -19,6 +19,8 @@ def login():
         if uzivatel is not None:
             session.clear()
             session["uzivatel_id"] = uzivatel.id
+            session["uzivatel_jmeno"] = uzivatel.jmeno
+            session["uzivatel_role"] = uzivatel.id
 
             return redirect(url_for('index'))
         chyba = "Nesprávný e-mail nebo heslo"
