@@ -34,3 +34,8 @@ def profil():
     if session.get("uzivatel_id") is None:
         return redirect(url_for('auth.login'))
     return render_template('auth/profil.html')
+
+@auth_bp.route('/logout')
+def logout():
+    session.clear()
+    return redirect(url_for('auth.login'))
